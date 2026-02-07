@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+#container {
+    text-align: center;
+    color: white;
+}
+
+#question {
+    font-size: 2.2em;
+    min-height: 70px;
+    text-shadow: 2px 2px 6px black;
+    animation: pop 1s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+#buttons {
+    margin-top: 40px;
+    position: relative;
+    width: 400px;
+    height: 180px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yes {
+    background: linear-gradient(45deg, #00c853, #b2ff59);
+    color: black;
+    margin-right: 80px;   /* SPACE between YES and NO */
+}
+
+#no {
+    background: linear-gradient(45deg, #ff1744, #ff616f);
+    color: white;
+    position: absolute;
+    left: 220px;
+    top: 0;
+}
+
+/* Heart rain */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fallHearts 6s linear infinite;
+}
+
+@keyframes fallHearts {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    font-size: 12px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(15); opacity: 0; }
+}
+
+#finalMessage {
+    display: none;
+    font-size: 2em;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <div id="question"></div>
+
+    <div id="buttons">
+        <button id="yes" onclick="yesClicked()">YES ❤️</button>
+        <button id="no" onmouseover="moveNo()">NO 💔</button>
+    </div>
+
+    <div id="finalMessage">
+        You just made my heart the happiest 💖<br>
+        Happy Valentine’s Day 🌹<br><br>
+        <span style="font-size:1.2em;">– From Sou 💕</span>
+    </div>
+</div>
+
+<audio id="bgm" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = "Kathasmriti, will you be my Valentine? 💕";
+let i = 0;
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("question").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 80);
+    }
+}
+typeText();
+
+/* SMART NO BUTTON */
+function moveNo() {
+    const noBtn = document.getElementById("no");
+    const area = document.getElementById("buttons");
+
+    let maxX = area.clientWidth - noBtn.clientWidth;
+    let maxY = area.clientHeight - noBtn.clientHeight;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* YES click */
+function yesClicked() {
+    document.getElementById("bgm").play();
+    document.getElementById("buttons").style.display = "none";
+    document.getElementById("finalMessage").style.display = "block";
+    fireworks();
+}
+
+/* Heart rain */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+/* Sparkles */
+function createSparkle() {
+    const sp = document.createElement("div");
+    sp.classList.add("sparkle");
+    sp.innerHTML = "✨";
+    sp.style.left = Math.random() * 100 + "vw";
+    sp.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 2000);
+}
+setInterval(createSparkle, 300);
+
+/* Fireworks */
+function fireworks() {
+    for (let i = 0; i < 30; i++) {
+        const fw = document.createElement("div");
+        fw.classList.add("firework");
+        fw.style.left = Math.random() * 100 + "vw";
+        fw.style.top = Math.random() * 100 + "vh";
+        fw.style.backgroundColor =
+            ["red","yellow","blue","green","pink","purple"][Math.floor(Math.random()*6)];
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1500);
+    }
+}
+</script>
+
+</body>
+</html>
